@@ -1,6 +1,6 @@
 {
   "name": "reqres",
-  "description": "A backend for apps built with AI: saved data and email sign-in from a single HTML page, no server and no signup.",
+  "description": "A backend for apps built with AI: saved data and email sign-in from a single HTML page, and a link to share on reqres.page. No server and no signup.",
   "owner": {
     "name": "ReqRes",
     "url": "https://reqres.in"
@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "reqres",
-      "description": "The ReqRes MCP server plus a skill for giving apps saved data and email sign-in without a server.",
+      "description": "The ReqRes MCP server plus a skill for giving apps saved data, email sign-in and a reqres.page link, without a server.",
       "source": "./"
     }
   ]

@@ -2,18 +2,21 @@
 
 [![ReqRes MCP connector](https://glama.ai/mcp/connectors/in.reqres/reqres/badges/score.svg)](https://glama.ai/mcp/connectors/in.reqres/reqres)
 
-Give the app ChatGPT, Claude or your coding agent builds a real backend. Saved data and email sign-in from a single HTML file, with no server to run and no signup to start.
+Give the app ChatGPT, Claude or your coding agent builds a real backend. Saved data and email sign-in from a single HTML file, with no server to run and no signup to start. Then publish it to its own link on reqres.page and open it on any device.
 
 - **No account to start.** An agent (or you, with one `curl`) creates a project in one call and gets its keys straight back. Claim it within 72 hours to keep it, free.
 - **Data that persists.** Collections of JSON records over plain HTTP. Works from any page, any origin, any framework.
 - **Real users, from the browser.** People sign in with a code sent to their email, using the project's public key. No server, no password storage, no auth SDK.
 - **Private or shared data.** By default each person sees only their own records (a reading list, a habit tracker). Make a collection `shared` and everyone can read every record while each person can still change only their own (a guestbook, a poll, an RSVP list, a leaderboard).
-- **Works in the chat and anywhere else.** Connect it to ChatGPT or Claude and ask for an app; download the HTML or put it online and it keeps working.
+- **Works in the chat and anywhere else.** Connect it to ChatGPT or Claude and ask for an app. It runs right in the chat, and the same file keeps working anywhere you open it.
+- **A link to share.** Publish the app to `https://<id>.reqres.page/` in one step. Open it on your phone, add it to your home screen, send it to people. Ask for a change and the same link updates.
 
 ```text
 You:      Build me a guestbook for my site that actually saves the messages.
 ChatGPT:  (creates a ReqRes project, a guestbook collection and the page)
-          Here's your guestbook. Open it in a browser, or put it online.
+          Here's your guestbook, running below.
+You:      Publish it.
+ChatGPT:  It's live at https://k3x9p2m7q4ab.reqres.page/
           Claim the project within 72 hours to keep it: https://app.reqres.in/claim/...
 ```
 
@@ -29,9 +32,9 @@ The ReqRes MCP server is `https://reqres.in/mcp`. It needs no API key or OAuth.
 | Cursor | Add to `~/.cursor/mcp.json`: `{"mcpServers": {"reqres": {"url": "https://reqres.in/mcp"}}}` |
 | VS Code | Add to `.vscode/mcp.json`: `{"servers": {"reqres": {"type": "http", "url": "https://reqres.in/mcp"}}}` |
 
-Tools: `create_project`, `create_collection`, `list_collections`, `create_record`, `list_records`, `get_record`, `update_record`, `patch_record`, `delete_record`, `create_app_user`, `create_app_user_session`, `list_logs`.
+Tools: `create_project`, `create_collection`, `list_collections`, `create_record`, `list_records`, `get_record`, `update_record`, `patch_record`, `delete_record`, `create_app_user`, `create_app_user_session`, `list_logs`, `show_app` (run an HTML app inside ChatGPT or Claude) and `publish_app` (give it a reqres.page link).
 
-Then ask for what you want: *"Make me a habit tracker that saves to my account on every device."* *"Build an RSVP page for Saturday's barbecue."*
+Then ask for what you want: *"Make me a habit tracker that saves to my account on every device."* *"Build an RSVP page for Saturday's barbecue and give me a link to send."* Already have an app the assistant built? *"Use ReqRes to make this real."*
 
 ### Claude Code plugin
 
@@ -102,11 +105,26 @@ curl https://reqres.in/app/collections/notes/records -H "Authorization: Bearer S
 
 Full reference: [reqres.in/docs](https://reqres.in/docs). For agents: [reqres.in/llms.txt](https://reqres.in/llms.txt).
 
+## Publish it to reqres.page
+
+Any single-file app can have its own link. Over MCP, the assistant calls `publish_app`. From a script or a coding agent, send the whole HTML file with the manage key:
+
+```bash
+curl -X POST https://reqres.in/api/apps -H "x-api-key: pro_..." -H "content-type: application/json" \
+  -d '{"title": "Guestbook", "html": "<!doctype html>..."}'
+# {"data": {"id": "k3x9p2m7q4ab", "url": "https://k3x9p2m7q4ab.reqres.page/", ...}}
+
+# Change it, keep the link
+curl -X PUT https://reqres.in/api/apps/k3x9p2m7q4ab -H "x-api-key: pro_..." -H "content-type: application/json" -d '{"html": "<!doctype html>..."}'
+```
+
+The page may use only the public key, has no password fields (sign people in with email codes), and can send requests only to `https://reqres.in`. Up to 200 KB a page and 10 apps per project. Every page gets a small "Made with ReqRes" footer. Apps go with their project, so claim it to keep the link working. Details: [reqres.in/docs#publish-app](https://reqres.in/docs#publish-app).
+
 ## Keys and limits
 
 - **Never put the manage key (`pro_...`) in a web page.** It can change everything. The public key (`pub_...`) is read-only and is meant to be in your HTML.
-- A new project allows 250 requests a day, 3 collections, 100 records and 10 signed-in people. Unclaimed projects are deleted after 72 hours; claiming is free. Paid plans raise the limits: [reqres.in/pricing](https://reqres.in/pricing).
-- In-chat previews (a ChatGPT canvas, for example) often block network requests, so "Failed to fetch" there is the preview, not ReqRes. Download the HTML and open it in a browser, or put it online.
+- A new project allows 250 requests a day, 3 collections, 100 records, 10 signed-in people and 10 published apps. A sign-in lasts 30 days on each device. Unclaimed projects are deleted after 72 hours; claiming is free. Paid plans raise the limits: [reqres.in/pricing](https://reqres.in/pricing).
+- In-chat previews (a ChatGPT canvas, for example) block network requests, so "Failed to fetch" there is the preview, not ReqRes. Ask the assistant to run it with `show_app`, where requests work, or publish it to reqres.page.
 
 ## When to use something else
 
