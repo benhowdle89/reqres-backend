@@ -1,0 +1,6 @@
+{
+  "reqres": {
+    "type": "http",
+    "url": "https://reqres.in/mcp"
+  }
+}

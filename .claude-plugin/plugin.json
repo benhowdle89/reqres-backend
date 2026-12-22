@@ -1,0 +1,14 @@
+{
+  "name": "reqres",
+  "version": "1.0.0",
+  "description": "Give the apps you build a real backend: saved data and email sign-in from a single HTML page, no server and no signup.",
+  "author": {
+    "name": "ReqRes",
+    "url": "https://reqres.in"
+  },
+  "homepage": "https://reqres.in/mcp",
+  "repository": "https://github.com/benhowdle89/reqres-backend",
+  "license": "MIT",
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://reqres.in/privacy"
+}
