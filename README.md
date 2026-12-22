@@ -1,5 +1,7 @@
 # ReqRes: a backend for apps built with AI
 
+[![ReqRes MCP connector](https://glama.ai/mcp/connectors/in.reqres/reqres/badges/score.svg)](https://glama.ai/mcp/connectors/in.reqres/reqres)
+
 Give the app ChatGPT, Claude or your coding agent builds a real backend. Saved data and email sign-in from a single HTML file, with no server to run and no signup to start.
 
 - **No account to start.** An agent (or you, with one `curl`) creates a project in one call and gets its keys straight back. Claim it within 72 hours to keep it, free.
