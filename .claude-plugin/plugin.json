@@ -1,6 +1,6 @@
 {
   "name": "reqres",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Give the apps you build a real backend: saved data and email sign-in from a single HTML page, and a link to share on reqres.page. No server and no signup.",
   "author": {
     "name": "ReqRes",

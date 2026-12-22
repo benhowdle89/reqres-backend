@@ -32,7 +32,7 @@ The ReqRes MCP server is `https://reqres.in/mcp`. It needs no API key or OAuth.
 | Cursor | Add to `~/.cursor/mcp.json`: `{"mcpServers": {"reqres": {"url": "https://reqres.in/mcp"}}}` |
 | VS Code | Add to `.vscode/mcp.json`: `{"servers": {"reqres": {"type": "http", "url": "https://reqres.in/mcp"}}}` |
 
-Tools: `create_project`, `create_collection`, `list_collections`, `create_record`, `list_records`, `get_record`, `update_record`, `patch_record`, `delete_record`, `create_app_user`, `create_app_user_session`, `list_logs`, `show_app` (run an HTML app inside ChatGPT or Claude) and `publish_app` (give it a reqres.page link).
+Tools: `create_project`, `create_collection`, `list_collections`, `create_record`, `list_records`, `get_record`, `update_record`, `patch_record`, `delete_record`, `create_app_user`, `create_app_user_session`, `list_logs`, `show_app` (run an HTML app inside ChatGPT or Claude), `publish_app` (give it a reqres.page link), `list_apps` (find the apps a project published) and `get_app` (read an app's page back to change it).
 
 Then ask for what you want: *"Make me a habit tracker that saves to my account on every device."* *"Build an RSVP page for Saturday's barbecue and give me a link to send."* Already have an app the assistant built? *"Use ReqRes to make this real."*
 
@@ -116,7 +116,13 @@ curl -X POST https://reqres.in/api/apps -H "x-api-key: pro_..." -H "content-type
 
 # Change it, keep the link
 curl -X PUT https://reqres.in/api/apps/k3x9p2m7q4ab -H "x-api-key: pro_..." -H "content-type: application/json" -d '{"html": "<!doctype html>..."}'
+
+# List your apps, or download one to edit by hand
+curl https://reqres.in/api/apps -H "x-api-key: pro_..."
+curl "https://reqres.in/api/apps/k3x9p2m7q4ab?format=html" -H "x-api-key: pro_..." -o app.html
 ```
+
+To change an app later from a new chat, give the assistant the project's manage key and the app's link: it finds the app with `list_apps`, reads the page with `get_app`, and republishes it to the same link with `publish_app`. Signed in at [app.reqres.in/apps](https://app.reqres.in/apps), you can also download, replace or delete each app.
 
 The page may use only the public key, has no password fields (sign people in with email codes), and can send requests only to `https://reqres.in`. Up to 200 KB a page and 10 apps per project. Every page gets a small "Made with ReqRes" footer. Apps go with their project, so claim it to keep the link working. Details: [reqres.in/docs#publish-app](https://reqres.in/docs#publish-app).
 
